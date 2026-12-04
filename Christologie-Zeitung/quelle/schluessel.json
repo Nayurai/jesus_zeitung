@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "iter": 600000,
+  "salt": "1+arIyUGtZMc4m+7l5cwHg==",
+  "iv": "mYmFF3LLeoJqbZGD",
+  "ct": "zkjvP9LoyiryOhuNAv7ZmmvxwCUigtLr843PZw==",
+  "repo": "Nayurai/jesus_zeitung",
+  "branch": "main",
+  "path": "Christologie-Zeitung/inhalt.json"
+}

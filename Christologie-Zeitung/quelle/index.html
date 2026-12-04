@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rheinische Post">
+<meta name="theme-color" content="#f3f1ec">
+<meta name="rp-saved" content="0">
+<meta name="robots" content="noindex, nofollow">
+<script type="application/json" id="rp-key">null</script>
+<title>Rheinische Post – Sonntag, 20. Dezember 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400..800;1,400..700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..900;1,8..60,400..800&amp;display=swap">
+<style>
+:root {
+  --red: #E53935;
+  --ink: #141414;
+  --accent: #0d4a85;
+  --tint: #edf2f8;
+  --muted: #4f4f4f;
+  --hair: #c4c4c4;
+  --blue: #1f6fe0;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+  --ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; height: 100%; }
+body {
+  height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column;
+  background: radial-gradient(130% 90% at 50% 0%, #f4f2ed 0%, #e6e3dc 55%, #d8d4cb 100%);
+  font-family: var(--ui);
+  overflow: hidden; overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================================
+   App-Leiste
+   ========================================================= */
+.bar {
+  flex: none; position: relative; z-index: 5;
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 8px) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+  background: rgba(255,255,255,.78);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,.07);
+  box-shadow: 0 1px 14px rgba(0,0,0,.05);
+}
+.brand {
+  flex: 1 1 0; min-width: 0;
+  display: flex; align-items: center; gap: 9px;
+  white-space: nowrap; overflow: hidden;
+}
+.brand b { font: 800 21px/1 var(--serif); color: #111; letter-spacing: -.01em; }
+.brand small {
+  font: 700 10.5px/1 var(--ui); letter-spacing: .09em; text-transform: uppercase;
+  color: #fff; background: var(--accent); padding: 4px 6px 3px; border-radius: 4px;
+}
+.nav {
+  flex: none; display: flex; align-items: center; gap: 2px;
+  background: rgba(0,0,0,.055); border-radius: 14px; padding: 3px;
+}
+.dots { display: flex; align-items: center; padding: 0 2px; }
+.dot {
+  width: 22px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+}
+.dot::before {
+  content: ''; width: 8px; height: 8px; border-radius: 99px;
+  background: rgba(0,0,0,.24); transition: width .25s, background .25s;
+}
+.dot.on::before { width: 19px; background: #111; }
+.count {
+  font: 600 13px/1 var(--ui); color: #555; min-width: 40px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.actions {
+  flex: 1 1 0; min-width: max-content;
+  display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 38px; padding: 0 14px; border-radius: 11px;
+  border: 1px solid rgba(0,0,0,.11); background: #fff; color: #1a1a1a;
+  font: 600 14.5px/1 var(--ui); white-space: nowrap; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  transition: background .15s, box-shadow .15s, transform .08s;
+  touch-action: manipulation;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { background: #f6f6f6; }
+.btn:active { transform: scale(.96); }
+.btn:disabled { opacity: .28; cursor: default; transform: none; }
+.btn.icon { width: 38px; padding: 0; }
+.btn.flat { background: transparent; border-color: transparent; box-shadow: none; }
+.btn.flat:hover { background: rgba(0,0,0,.07); }
+.btn.dark { background: #111; border-color: #111; color: #fff; }
+.btn.dark:hover { background: #2b2b2b; }
+.btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.blue:hover { background: #185fc4; }
+.chip {
+  font: 600 12.5px/1 var(--ui); color: #2e7d32; background: rgba(46,125,50,.11);
+  padding: 8px 11px; border-radius: 99px; white-space: nowrap;
+}
+.chip.warn { color: #b3261e; background: rgba(179,38,30,.1); }
+#saveInfo:empty { display: none !important; }
+.edit-only { display: none !important; }
+body.editing .edit-only { display: inline-flex !important; }
+body.editing #zoomBtn { display: none; }
+body.editing .bar { background: rgba(236,244,255,.86); }
+body.editing .bar::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue);
+}
+#zoomBtn .lbl { display: none; }
+@media (min-width: 1100px) { #zoomBtn .lbl { display: inline; } #zoomBtn { width: auto; padding: 0 14px; } }
+@media (max-width: 899px) {
+  .brand { visibility: hidden; }
+  /* iPad mini hochkant: Zurücksetzen nur als Symbol, damit die Leiste passt */
+  body.editing #resetBtn { width: 38px; padding: 0; }
+  body.editing #resetBtn .btn-txt, body.editing #exportBtn .btn-txt { display: none; }
+}
+
+/* =========================================================
+   Bühne mit dem „Buch“ – alle Seiten liegen übereinander
+   ========================================================= */
+#stage {
+  flex: 1; min-height: 0; position: relative;
+  display: flex; padding: 18px;
+  overflow-x: hidden; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior: contain;
+}
+body.editing #stage { touch-action: auto; }
+#book { position: relative; margin: auto; flex: none; width: 707px; height: 1000px; }
+.page-holder {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  overflow: hidden; visibility: hidden;
+  background: #fff; border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 6px 16px rgba(0,0,0,.10), 0 24px 48px rgba(0,0,0,.10);
+}
+.page-holder.is-vis { visibility: visible; will-change: transform; }
+body:not(.editing) .page { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }
+.page img { -webkit-user-drag: none; }
+
+/* Umblätter-Ebenen (werden per JS erzeugt) */
+.flip-under, .flip-top {
+  position: absolute; left: 0; top: 0; width: 1000px; height: 1414px;
+  transform-origin: 0 0; pointer-events: none; display: none;
+}
+#book.flipping .flip-under, #book.flipping .flip-top, #book.flipping .flip-clip { display: block; }
+.flip-under { z-index: 2; overflow: hidden; }
+/* begrenzt das umgeschlagene Blatt rechts/unten auf die Seite, damit keine Scrollleiste entsteht */
+.flip-clip {
+  position: absolute; left: -3000px; top: -3000px; right: 0; bottom: 0;
+  overflow: hidden; pointer-events: none; z-index: 4; display: none;
+}
+.flip-clip > .flip-top { left: 3000px; top: 3000px; }
+.flip-top { z-index: 4; filter: drop-shadow(0 0 14px rgba(0,0,0,.30)); }
+.flap {
+  position: absolute; left: 0; top: 0; width: 1000px; height: 1414px;
+  transform-origin: 0 0; overflow: hidden;
+  background: #f3f0ea;
+}
+.fu-strip, .flap-strip { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fu-strip { background: linear-gradient(to bottom, rgba(0,0,0,.42), rgba(0,0,0,.16) 32%, rgba(0,0,0,0)); }
+.flap-strip {
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,.18) 0, rgba(255,255,255,.7) 3.5%, rgba(255,255,255,.18) 14%,
+    rgba(255,255,255,0) 30%, rgba(0,0,0,.06) 70%, rgba(0,0,0,.14) 100%);
+}
+
+/* =========================================================
+   Zeitungsseite (intern immer 1000 x 1414 px)
+   ========================================================= */
+.page {
+  position: absolute; left: 0; top: 0;
+  width: 1000px; height: 1414px;
+  transform-origin: 0 0; transform: scale(.707);
+  background: #fff; color: var(--ink);
+  font-family: var(--serif); font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+.content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 32px 42px 84px;
+  overflow: hidden;
+}
+.content > * { flex-shrink: 0; }
+[data-k], .ph { white-space: pre-wrap; overflow-wrap: break-word; }
+h1, h2, h3, figure { margin: 0; font-weight: 400; }
+
+/* Kopfzeile Innenseiten */
+.runhead {
+  position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+  padding-bottom: 8px; margin-bottom: 26px;
+  border-bottom: 2.5px solid var(--ink);
+}
+.runhead::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--ink); }
+.rh-name { font: 800 25px/1 var(--serif); letter-spacing: -.01em; }
+.rh-date { font: 600 15px/1 var(--sans); color: var(--muted); }
+
+/* Fußzeile mit Seitenzahl */
+.foot {
+  position: absolute; left: 42px; right: 42px; bottom: 24px;
+  border-top: 1px solid var(--ink); padding-top: 9px; text-align: center;
+}
+.pno { font: 700 36px/1 var(--serif); }
+/* Hinweis: fiktive Zeitung */
+.foot::before {
+  content: 'Fiktive Zeitung eines Schulprojekts · keine echte Ausgabe der Rheinischen Post · alle Zitate sind erfunden';
+  position: absolute; left: 0; top: 11px; max-width: 330px; text-align: left;
+  font: 500 11px/1.3 var(--sans); color: #8a8a8a;
+}
+
+/* Passwort-Abfrage */
+.modal {
+  position: fixed; inset: 0; z-index: 20; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(20,20,20,.38);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.modal.open { display: flex; }
+.modal form {
+  width: min(380px, 100%); background: #fff; border-radius: 18px; padding: 22px 22px 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3); font: 400 15px/1.45 var(--ui); color: var(--ink);
+}
+.modal h2 { margin: 0 0 4px; font: 800 22px/1.2 var(--serif); }
+.modal p { margin: 0 0 14px; color: var(--muted); }
+.modal input {
+  width: 100%; box-sizing: border-box; font: 500 17px var(--ui);
+  padding: 11px 13px; border: 1.5px solid var(--hair); border-radius: 11px; outline: none;
+}
+.modal input:focus { border-color: var(--blue); }
+.modal .err { min-height: 20px; margin: 6px 2px 4px; color: var(--red); font-weight: 600; font-size: 14px; }
+.modal .row { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ---------- Typografie ---------- */
+.art-head { font: 700 40px/1.1 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+.byline { font: 400 15.5px/1.3 var(--sans); color: var(--muted); margin-top: 7px; }
+.byline b { font-weight: 700; color: var(--ink); }
+.rule { height: 1px; background: var(--ink); margin: 10px 0 15px; }
+.t-body { font-size: calc(var(--k, 1) * var(--fs, 20px)); line-height: var(--lh, 1.45); }
+.just {
+  text-align: justify;
+  -webkit-hyphens: auto; hyphens: auto;
+  hyphenate-limit-chars: 6 3 3; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3;
+  text-wrap: pretty;
+}
+/* Browser ohne deutsche Silbentrennung: Flattersatz statt Blocksatz mit Lücken */
+.no-hyph .just { text-align: left; }
+.cols3 { column-count: 3; column-gap: 26px; column-rule: 1px solid var(--hair); }
+.cols3 > * + * { margin-top: .5em; }
+.dropcap::first-letter {
+  float: left; font-weight: 700;
+  font-size: 3.55em; line-height: .8;
+  padding: .05em .07em 0 0;
+}
+.quote { padding-left: .4em; text-indent: -.4em; }
+.qt { font-style: italic; border-left: 3px solid var(--accent); padding-left: 12px; }
+
+/* Rubrik-Kennung (wie „Festliche Zeit“) */
+.sec-label { display: flex; border-top: 3px solid var(--accent); margin-bottom: 12px; }
+.sec-label > span {
+  background: var(--accent); color: #fff;
+  font: 700 17px/1 var(--sans); letter-spacing: .01em;
+  padding: 7px 12px 8px;
+}
+
+/* ---------- Bildkästen ---------- */
+.img-box { position: relative; overflow: hidden; background: #e9e7e2; }
+.img-box .ph { padding: 20px 22px; font: italic 20px/1.35 var(--serif); color: #555; }
+.img-box img.photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.img-box.has-img .ph { display: none; }
+.img-box.ki::before {
+  content: 'Foto: KI-generiert';
+  position: absolute; right: 8px; bottom: 6px; z-index: 1;
+  font: 600 10.5px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase;
+  color: rgba(255,255,255,.93);
+  text-shadow: 0 0 3px rgba(0,0,0,.8), 0 0 1px rgba(0,0,0,.9);
+  pointer-events: none;
+}
+.fig { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.fig .img-box { flex: 1 1 0; min-height: 0; }
+.cap { font: 600 14.5px/1.3 var(--sans); color: #222; margin-top: 6px; }
+
+/* ---------- Seite 1 ---------- */
+#p1 .content { padding-top: 26px; }
+.masthead {
+  font: 800 114px/.95 var(--serif); letter-spacing: -.028em;
+  text-align: center; margin: 0 0 14px;
+}
+.teasers {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 2.5px solid var(--ink); padding: 12px 0;
+}
+.teaser {
+  display: flex; gap: 12px; min-width: 0;
+  padding: 0 14px; border-left: 1px solid var(--hair); cursor: pointer;
+}
+.teaser:first-child { padding-left: 0; border-left: 0; }
+.teaser:last-child { padding-right: 0; }
+.t-thumb, .t-tile { flex: none; width: 88px; height: 88px; position: relative; overflow: hidden; background: #e4e1da; }
+.t-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-tile {
+  background: var(--accent); color: #fff;
+  font: 800 118px/1 var(--serif); text-align: center;
+  padding-top: 18px;
+}
+.t-txt { display: flex; flex-direction: column; min-width: 0; }
+.t-kick { font: 700 15.5px/1.15 var(--sans); color: var(--accent); }
+.t-title { font: 600 18.5px/1.2 var(--serif); margin-top: 3px; }
+.t-page { margin-top: auto; padding-top: 5px; font: 700 14px/1 var(--sans); }
+.t-page::after { content: ' ›'; }
+.infoline {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+  border-top: 1px solid var(--ink); border-bottom: 2.5px solid var(--ink);
+  padding: 7px 0 6px;
+  font: 600 15px/1.2 var(--sans);
+}
+.infoline .edition { font-weight: 400; color: var(--muted); }
+.headline {
+  color: var(--red);
+  font: 800 82px/1.02 var(--serif); letter-spacing: -.022em;
+  margin: 20px 0 0;
+}
+.p1-art { margin-top: 14px; --fs: 20.5px; --lh: 1.46; }
+.p1-art .art-head { font-size: 31px; font-weight: 600; }
+.sight { margin-top: 22px; flex: 1 1 0; min-height: 330px; display: flex; flex-direction: column; }
+.sight-grid {
+  flex: 1 1 0; min-height: 0;
+  display: grid; grid-template-columns: 1.85fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px 16px;
+}
+.sight-grid .big { grid-row: 1 / span 2; }
+
+/* ---------- Seite 2 ---------- */
+.p2-top {
+  flex: 1 1 0; min-height: auto;
+  display: grid; grid-template-columns: 1.5fr 1fr; column-gap: 24px;
+}
+.p2-photo { display: flex; flex-direction: column; min-height: 0; }
+.p2-photo .img-box { flex: 1 1 0; min-height: 260px; }
+.notice {
+  background: var(--tint); border-top: 4px solid var(--accent);
+  padding: 16px 20px 18px;
+  display: flex; flex-direction: column;
+  --fs: 21px; --lh: 1.44;
+}
+.ann-head { font: 800 32px/1.1 var(--serif); color: var(--accent); }
+.ann-by { font: 400 15px/1.3 var(--sans); color: var(--muted); margin: 4px 0 14px; }
+.sig { margin-top: auto; padding-top: 10px; text-align: right; font-style: italic; }
+.p2-survey { margin-top: 24px; --fs: 19.5px; --lh: 1.42; }
+.p2-survey .art-head { font-size: 33px; }
+.intro { font-style: italic; color: #333; }
+.lead { margin-top: .35em; --fs: 20.5px; }
+.voices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 30px; margin-top: 18px; }
+.voice { border-top: 3px solid var(--accent); padding-top: 9px; }
+.v-name { font: 700 17.5px/1.2 var(--sans); color: var(--accent); margin-bottom: 4px; }
+.v-text { --fs: 19px; --lh: 1.42; }
+.pull {
+  margin-top: 20px; padding: 14px 36px 0;
+  border-top: 1px solid var(--ink);
+  text-align: center; font-style: italic; font-weight: 600;
+  --fs: 22px; --lh: 1.34;
+}
+
+/* ---------- Seite 3 ---------- */
+.p3-art { --fs: 21.5px; --lh: 1.48; }
+/* Trennlinie nimmt übrigen Platz auf, die Linie bleibt mittig */
+.divider { flex: 1 1 auto; min-height: 50px; max-height: 130px; display: flex; align-items: center; }
+.divider::before { content: ''; flex: 1; border-top: 3px solid var(--ink); }
+.subhead {
+  font: 700 24px/1.25 var(--serif);
+  margin: 16px 0 12px; padding-top: 12px; border-top: 1px solid var(--hair);
+}
+
+/* ---------- Seite 4 ---------- */
+.p4-art { --fs: 20.5px; --lh: 1.46; }
+.img-strip { display: flex; gap: 4px; height: 210px; margin-top: 22px; }
+.img-strip .img-box { height: 100%; }
+.img-strip .img-box .ph { padding: 14px 16px; font-size: 18px; }
+.strip-1, .strip-3 { flex: 29 1 0; }
+.strip-2 { flex: 42 1 0; }
+.strip-cap { font: 400 14.5px/1.35 var(--sans); color: #333; margin-top: 7px; }
+.p4-head2 { font: 700 34px/1.12 var(--serif); margin-top: 26px; }
+.interview {
+  margin-top: 12px; background: var(--tint);
+  flex: 1 1 0; min-height: auto;
+  display: flex; flex-direction: column;
+}
+.interview .img-box { flex: 1 1 0; min-height: 220px; }
+.interview .img-box .ph { padding: 60px 40px 0 180px; font-size: 24px; line-height: 1.9; }
+.iv-label {
+  position: absolute; left: 0; top: 16px; z-index: 1;
+  background: var(--accent); color: #fff;
+  font: 700 16px/1 var(--sans); padding: 7px 12px 8px;
+}
+.iv-quote { padding: 18px 34px 0; text-align: center; font-style: italic; --fs: 23px; --lh: 1.38; }
+.alert {
+  margin: 16px 24px 22px; background: var(--red); color: #fff;
+  text-align: center; font: 800 36px/1.15 var(--serif); letter-spacing: -.01em;
+  padding: 12px 16px 14px;
+}
+
+/* =========================================================
+   Bearbeitungsmodus
+   ========================================================= */
+body.editing [data-k] {
+  outline: 2px dashed rgba(31,111,224,.5); outline-offset: 2px;
+  border-radius: 2px; cursor: text; min-width: 1ch;
+  -webkit-user-select: text; user-select: text;
+}
+body.editing [data-k]:focus { outline: 2px solid var(--blue); background: rgba(31,111,224,.07); }
+body.editing [data-k]:empty::before { content: '…'; color: #999; }
+body.editing [data-img] { cursor: pointer; }
+body.editing [data-img]::after {
+  content: '📷 Bild wählen';
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  background: var(--blue); color: #fff;
+  font: 600 19px/1 var(--ui);
+  padding: 11px 17px; border-radius: 999px; white-space: nowrap;
+  pointer-events: none; box-shadow: 0 3px 12px rgba(0,0,0,.3);
+}
+body.editing [data-img].has-img::after { content: '📷 Bild ändern'; }
+body.editing .teaser { cursor: default; }
+.img-remove {
+  display: none; position: absolute; top: 10px; right: 10px; z-index: 3;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0;
+  background: rgba(0,0,0,.72); color: #fff;
+  font: 700 24px/48px var(--ui); text-align: center; cursor: pointer;
+}
+body.editing .img-remove { display: block; }
+body.editing .page.overflowing .content { outline: 4px dashed var(--red); outline-offset: -12px; }
+body.editing .page.overflowing::after {
+  content: 'Zu viel Text für diese Seite – bitte etwas kürzen';
+  position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 6;
+  background: var(--red); color: #fff; white-space: nowrap;
+  font: 600 18px/1 var(--ui); padding: 8px 14px; border-radius: 999px;
+}
+
+.toast {
+  position: fixed; left: 50%; z-index: 10;
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  transform: translate(-50%, 8px);
+  max-width: min(92vw, 600px);
+  background: rgba(20,20,20,.9); color: #fff; text-align: center;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font: 500 15px/1.4 var(--ui);
+  padding: 12px 18px; border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.25);
+  opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.file-input { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+
+/* =========================================================
+   Drucken (A4)
+   ========================================================= */
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { height: auto; overflow: visible; background: #fff; display: block; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar, .toast, .img-remove, .flip-under, .flip-top, .flip-clip, .modal { display: none !important; }
+  #stage { display: block; overflow: visible; padding: 0; }
+  #book { width: auto !important; height: auto !important; margin: 0; }
+  .page-holder {
+    position: relative !important; visibility: visible !important;
+    width: 210mm !important; height: 296mm !important;
+    clip-path: none !important; -webkit-clip-path: none !important; transform: none !important;
+    box-shadow: none; border-radius: 0; break-after: page; page-break-after: always;
+  }
+  .page-holder:last-child { break-after: auto; page-break-after: auto; }
+  /* zoom statt transform: sonst ist die Seite im Layout 1414 px hoch und wird beim Drucken zerteilt */
+  .page { transform: none !important; zoom: .7937; }
+  body.editing [data-k] { outline: none !important; background: none !important; }
+  body.editing [data-img]::after, body.editing .page.overflowing::after { display: none !important; }
+  body.editing .page.overflowing .content { outline: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="brand"><b id="brandName">Rheinische Post</b><small>E-Paper</small></div>
+  <nav class="nav" aria-label="Seiten">
+    <button class="btn flat icon" id="prevBtn" type="button" aria-label="Vorherige Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <span class="count" id="count">1 / 4</span>
+    <button class="btn flat icon" id="nextBtn" type="button" aria-label="Nächste Seite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  </nav>
+  <div class="actions">
+    <span id="saveInfo" class="chip edit-only" aria-live="polite"></span>
+    <button class="btn icon" id="zoomBtn" type="button"></button>
+    <button class="btn edit-only" id="exportBtn" type="button" title="Komplette Zeitung inkl. Bilder als HTML-Datei speichern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="btn-txt">Datei sichern</span></button>
+    <button class="btn edit-only" id="resetBtn" type="button" title="Alle Änderungen auf diesem Gerät verwerfen" aria-label="Zurücksetzen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="btn-txt">Zurücksetzen</span></button>
+    <button class="btn dark" id="editBtn" type="button"></button>
+  </div>
+</header>
+
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <form id="pwForm" autocomplete="off">
+    <h2 id="pwTitle">Zeitung bearbeiten</h2>
+    <p>Bitte das Passwort eingeben.</p>
+    <input id="pwInput" type="password" autocomplete="current-password" enterkeyhint="go" aria-label="Passwort">
+    <div class="err" id="pwErr" aria-live="polite"></div>
+    <div class="row">
+      <button class="btn" type="button" id="pwCancel">Abbrechen</button>
+      <button class="btn blue" type="submit" id="pwOk">Entsperren</button>
+    </div>
+  </form>
+</div>
+
+<main id="stage">
+<div id="book">
+
+<!-- ======================= SEITE 1 ======================= -->
+<div class="page-holder is-vis"><section class="page" id="p1" aria-label="Seite 1">
+  <div class="content">
+    <h1 class="masthead" data-k="p1_masthead">Rheinische Post</h1>
+
+    <div class="teasers">
+      <div class="teaser" data-goto="1">
+        <div class="t-thumb" data-mirror="p2_img_meeting" data-pos="24% 50%"></div>
+        <div class="t-txt">
+          <div class="t-kick" data-k="p1_t1_kick">Straßenumfrage</div>
+          <div class="t-title" data-k="p1_t1_title">Die Meinungen gehen stark auseinander</div>
+          <div class="t-page" data-k="p1_t1_page">Seite 2</div>
+        </div>
+      </div>
+      <div class="teaser" data-goto="2">
+        <div class="t-tile" aria-hidden="true">“</div>
+        <div class="t-txt">
+          <div class="t-kick" data-k="p1_t2_kick">Bundeskanzler</div>
+          <div class="t-title" data-k="p1_t2_title">Merz äußert sich zur Rückkehr Jesu Christi</div>
+          <div class="t-page" data-k="p1_t2_page">Seite 3</div>
+        </div>
+      </div>
+      <div class="teaser" data-goto="3">
+        <div class="t-thumb" data-mirror="p4_img_interview" data-pos="34% 50%"></div>
+        <div class="t-txt">
+          <div class="t-kick" data-k="p1_t3_kick">Interview</div>
+          <div class="t-title" data-k="p1_t3_title">Jesu Worte an die Öffentlichkeit</div>
+          <div class="t-page" data-k="p1_t3_page">Seite 4</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="infoline"><span class="edition" data-k="p1_edition">Sonderausgabe · Schulprojekt Christologie</span><span data-k="p1_date">Sonntag, 20. Dezember 2026, Nr. 298</span></div>
+
+    <h2 class="headline" data-k="p1_headline">Jesus Christus ist zurück!</h2>
+
+    <article class="p1-art">
+      <h2 class="art-head" data-k="p1_art_head">Jesus Christus – wer ist das überhaupt?</h2>
+      <div class="byline"><span data-k="p1_art_by">verfasst von Theologe </span><b data-k="p1_art_author">Michael Ernst</b></div>
+      <div class="rule"></div>
+      <div class="t-body just cols3 dropcap" data-k="p1_art_body">Jesus lebte vor rund 2000 Jahren in der Region des heutigen Israel und Palästina.
+Er war ein jüdischer Wanderprediger und gilt im Christentum als Sohn Gottes.
+Seine Verkündigungen bezogen sich auf die Liebe zu Gott, Nächstenliebe, Vergebung und Barmherzigkeit.
+Durch die Wunder, die er vollbrachte, gewann er an noch mehr Aufmerksamkeit.
+Er heilte kranke Menschen, half Bedürftigen und kümmerte sich um Ausgegrenzte.
+Im Verlauf seines Lebens erlitt er viel Leid und Spott, bis er schließlich in Jerusalem, unter dem römischen Statthalter Pontius Pilatus, gekreuzigt wurde.
+Der Bibel zufolge sei er drei Tage nach seinem Tod wieder auferstanden.</div>
+    </article>
+
+    <section class="sight">
+      <div class="sec-label"><span data-k="p1_sight_head">Sichtungen von Jesus Christus</span></div>
+      <div class="sight-grid">
+        <figure class="fig big">
+          <div class="img-box has-img ki" data-img="p1_img_dom"><img class="photo" src="bilder/koelner-dom.jpg" alt="Jesus vor dem Kölner Dom" style="object-position: 50% 50%"><div class="ph">Hier soll ein generiertes Bild von Jesus am Kölner Dom sein.</div></div>
+          <figcaption class="cap" data-k="p1_loc_dom">Köln · Kölner Dom</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="img-box has-img ki" data-img="p1_img_benrath"><img class="photo" src="bilder/schloss-benrath.jpg" alt="Jesus vor Schloss Benrath in Düsseldorf" style="object-position: 40% 50%"><div class="ph">Hier soll ein generiertes Bild von Jesus auf Schloss Benrath in Düsseldorf sein.</div></div>
+          <figcaption class="cap" data-k="p1_loc_benrath">Düsseldorf · Schloss Benrath</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="img-box has-img ki" data-img="p1_img_kleve"><img class="photo" src="bilder/prinz-moritz-park-kleve.jpg" alt="Jesus im Prinz-Moritz-Park in Kleve" style="object-position: 50% 40%"><div class="ph">Hier soll ein generiertes Bild von Jesus im Prinz-Moritz-Park in Kleve sein.</div></div>
+          <figcaption class="cap" data-k="p1_loc_kleve">Kleve · Prinz-Moritz-Park</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+  <div class="foot"><span class="pno">1</span></div>
+</section></div>
+
+<!-- ======================= SEITE 2 ======================= -->
+<div class="page-holder"><section class="page" id="p2" aria-label="Seite 2">
+  <div class="content">
+    <header class="runhead"><span class="rh-name f-l">Rheinische Post</span><span class="rh-date f-r">Sonntag, 20. Dezember 2026</span></header>
+
+    <div class="p2-top">
+      <div class="p2-photo">
+        <div class="sec-label"><span data-k="p2_meet_head">Sichtung von erster Versammlung</span></div>
+        <div class="img-box has-img ki" data-img="p2_img_meeting"><img class="photo" src="bilder/predigt-menschenmenge.jpg" alt="Jesus predigt vor einer Menschenmenge" style="object-position: 22% 50%"><div class="ph">Hier ein generiertes Bild von Jesus und einer Menschenmenge, die ihm zuhört.</div></div>
+      </div>
+      <aside class="notice">
+        <h3 class="ann-head" data-k="p2_ann_head">Ankündigung</h3>
+        <div class="ann-by" data-k="p2_ann_by">berichtet von einer anonymen Zeugin</div>
+        <div class="t-body quote" data-k="p2_ann_quote">„Es wird eine Predigt geben.
+Alle sind willkommen, egal ob gesund, krank, alt oder jung! Ladet jeden ein sich am Morgen des 24.12. am Roncalliplatz in Köln zu versammeln.
+Ich freue mich auf euch.“</div>
+        <div class="t-body sig" data-k="p2_ann_sig">– Jesus</div>
+      </aside>
+    </div>
+
+    <article class="p2-survey">
+      <h2 class="art-head" data-k="p2_survey_head">Straßenumfrage zu: Was halten Sie davon, dass Jesus Christus zurückgekehrt ist?</h2>
+      <div class="byline" data-k="p2_survey_by">durchgeführt von Sabrina Schreiber und verschriftlicht von Martin Voss</div>
+      <div class="rule"></div>
+      <div class="t-body intro" data-k="p2_intro">Die Umfrage fand statt in Köln. Insgesamt durften wir vier Personen hier veröffentlichen.</div>
+      <div class="t-body quote lead" data-k="p2_lead">„Die Nachricht über den angeblich zurückgekehrten Jesus Christus verbreitet sich rasant! Während einige lang auf diesen Moment gewartet haben, reagieren andere mit Zweifel und Misstrauen.“</div>
+      <div class="voices">
+        <div class="voice">
+          <div class="v-name" data-k="p2_v1_name">Uwe, 53:</div>
+          <div class="t-body just v-text" data-k="p2_v1_text">„Ich bin mir unsicher, was ich davon halten soll. Es klingt alles irgendwie sehr utopisch. Woher soll man wissen, dass es wirklich Jesus ist? Gab es ihn überhaupt? Ich brauche erst einmal richtige Beweise.“</div>
+        </div>
+        <div class="voice">
+          <div class="v-name" data-k="p2_v2_name">Gabriele, 62:</div>
+          <div class="t-body just v-text" data-k="p2_v2_text">„Ich habe schon von Kind auf an Jesus geglaubt. Nun ist er zurückgekehrt, das stärkt und bestätigt meinen Glauben total! Es gibt mir Hoffnung, dass sich doch noch alles zum Guten wendet.“</div>
+        </div>
+        <div class="voice">
+          <div class="v-name" data-k="p2_v3_name">Robin, 21:</div>
+          <div class="t-body just v-text" data-k="p2_v3_text">„Ich verstehe die Begeisterung, trotzdem fällt es mir schwer, das einfach so zu glauben. Zuerst muss ich ihn mit eigenen Augen sehen und mir ein Bild verschaffen. Vorher kann ich schlecht sagen, ob ich wirklich überzeugt bin.“</div>
+        </div>
+        <div class="voice">
+          <div class="v-name" data-k="p2_v4_name">Marie, 34:</div>
+          <div class="t-body just v-text" data-k="p2_v4_text">„Ich habe mich vorher nie wirklich mit dem Glauben auseinandergesetzt. Aber ich habe ihm praktisch gegenübergestanden! Seine Worte haben etwas in mir ausgelöst. Ab jetzt möchte ich mich intensiver mit dem Glauben beschäftigen.“</div>
+        </div>
+      </div>
+      <div class="t-body pull" data-k="p2_outro">„Wie man unschwer erkennen kann, gehen die Meinungen zu der Rückkehr Jesu Christi stark auseinander.
+Aber eins lässt sich allgemein sagen: Die Nachricht bringt Menschen zum Nachdenken und erweckt Neugierde.“</div>
+    </article>
+  </div>
+  <div class="foot"><span class="pno">2</span></div>
+</section></div>
+
+<!-- ======================= SEITE 3 ======================= -->
+<div class="page-holder"><section class="page" id="p3" aria-label="Seite 3" data-fill>
+  <div class="content">
+    <header class="runhead"><span class="rh-name f-l">Rheinische Post</span><span class="rh-date f-r">Sonntag, 20. Dezember 2026</span></header>
+
+    <article class="p3-art">
+      <h2 class="art-head" data-k="p3_merz_head">Bundeskanzler Merz äußert sich zur Rückkehr Jesu Christi</h2>
+      <div class="byline" data-k="p3_merz_by">verfasst von Nadine Lohmann</div>
+      <div class="rule"></div>
+      <div class="cols3">
+        <div class="t-body just dropcap" data-k="p3_merz_1">Herr Merz äußerte sich besorgt über die Rückkehr Jesu Christi.
+Er sehe in ihm eine mögliche Gefahr für die Bevölkerung und wolle zunächst abwarten, welche Auswirkungen Jesu Auftreten mit sich bringt.</div>
+        <div class="t-body just qt" data-k="p3_merz_2">„Wir dürfen nicht vergessen, dass eine solche Rückkehr erhebliche Unruhe in unserem Land auslösen kann.
+Die Menschen dürfen nicht verunsichert oder gegeneinander aufgebracht werden.“ – so Friedrich Merz.</div>
+        <div class="t-body just" data-k="p3_merz_3">Merz betont außerdem, dass auch Jesus Gesetze und Regelungen befolgen muss. Sollte er verstoßen oder die Ordnung gefährden, müsse er mit entsprechenden Konsequenzen leben.</div>
+        <div class="t-body just qt" data-k="p3_merz_4">„Wir haben das Recht auf Glaubensfreiheit. Das darf jedoch nicht als Rechtfertigung für unruhestiftendes oder gar gefährliches Verhalten missbraucht werden.“ – so Friedrich Merz.</div>
+        <div class="t-body just" data-k="p3_merz_5">Ob von Jesus tatsächlich eine Gefahr ausgeht oder seine Rückkehr eher eine Chance für die Gesellschaft birgt, bleibt vorerst einmal offen.</div>
+      </div>
+    </article>
+
+    <div class="divider"></div>
+
+    <article class="p3-art">
+      <h2 class="art-head" data-k="p3_wunder_head">Das Weihnachtswunder der Theologie</h2>
+      <div class="byline" data-k="p3_wunder_by">verfasst von Michael Ernst</div>
+      <div class="rule"></div>
+      <div class="t-body just cols3 dropcap" data-k="p3_wunder_a">Vier Tage vor Weihnachten erscheint Jesus Christus erneut auf der Erde.
+Am 24. Dezember wird Jesus eine Predigt halten, in der er vermutlich seine Botschaft der Nächstenliebe, Vergebung, Gottes Liebe und Barmherzigkeit erneut, 2000 Jahre später, an die Menschheit richtet.</div>
+      <div class="subhead"><span data-k="p3_wunder_q">Doch was bedeutet seine Rückkehr für unsere Gesellschaft?</span></div>
+      <div class="t-body just cols3" data-k="p3_wunder_b">Aus theologischer Sicht wurde Jesus zu seiner damaligen Zeit schon verschieden wahrgenommen. Während ihn viele Menschen verehrten und ihm folgten, sahen andere in ihm eine Bedrohung für bestehende Machtverhältnisse bzw. die Römer oder Pharisäer. Auch jetzt ist mit unterschiedlichen Reaktionen zu rechnen.
+Einige sehen ihn vielleicht als wahrhaftigen Sohn Gottes an, andere wiederum zweifeln an seiner Identität.
+Seine Rückkehr könnte Menschen zum Nachdenken über Glaube und Gesellschaft bewegen. Themen wie Armut, Ungerechtigkeit und Zusammenhalt würden somit mehr Aufmerksamkeit erhalten. Doch wahrscheinlich würde nicht jeder seine Botschaft verstehen und annehmen.</div>
+    </article>
+  </div>
+  <div class="foot"><span class="pno">3</span></div>
+</section></div>
+
+<!-- ======================= SEITE 4 ======================= -->
+<div class="page-holder"><section class="page" id="p4" aria-label="Seite 4">
+  <div class="content">
+    <header class="runhead"><span class="rh-name f-l">Rheinische Post</span><span class="rh-date f-r">Sonntag, 20. Dezember 2026</span></header>
+
+    <article class="p4-art">
+      <h2 class="art-head" data-k="p4_head">Ausgangslage und Beschlüsse</h2>
+      <div class="byline" data-k="p4_by">verfasst von Nadine Lohmann</div>
+      <div class="rule"></div>
+      <div class="t-body just cols3 dropcap" data-k="p4_body">Die Regierung hat beschlossen, öffentliche Plätze teilweise zu sperren, um unkontrollierte Menschenversammlungen zu verhindern.
+Außerdem werden Weihnachtsmärkte, Kirchen und andere größere Veranstaltungen verstärkt kontrolliert.
+Auch Jesus Christus selbst steht unter Beobachtung, um seine Handlungen und seine Identität zu prüfen.
+Ziel dieser Maßnahmen ist es, die öffentliche Sicherheit zu gewährleisten!
+Wir bitten um Verständnis.</div>
+    </article>
+
+    <div class="img-strip">
+      <div class="img-box strip-1 has-img ki" data-img="p4_img_markt"><img class="photo" src="bilder/polizei-weihnachtsmarkt.jpg" alt="Polizeiwache auf einem Weihnachtsmarkt" style="object-position: 62% 50%"><div class="ph">Hier ein generiertes Bild von einer Polizeiwache auf einem Weihnachtsmarkt.</div></div>
+      <div class="img-box strip-2 has-img ki" data-img="p4_img_schild"><img class="photo" src="bilder/schild-versammlungsverbot.jpg" alt="Schild: Versammlungsverbot" style="object-position: 50% 42%"><div class="ph">Hier ein generiertes Bild von einem Schild, welches ein Versammlungsverbot an einem öffentlichen Ort verdeutlicht.</div></div>
+      <div class="img-box strip-3 has-img ki" data-img="p4_img_kirche"><img class="photo" src="bilder/polizei-kirche.jpg" alt="Polizeiwache in einer Kirche" style="object-position: 45% 50%"><div class="ph">Hier ein generiertes Bild von einer Polizeiwache in einer Kirche.</div></div>
+    </div>
+    <div class="strip-cap" data-k="p4_strip_cap">Verstärkte Kontrollen: Polizei auf einem Weihnachtsmarkt (links), Versammlungsverbot an öffentlichen Orten (Mitte) und Polizei in einer Kirche (rechts).</div>
+
+    <h2 class="p4-head2" data-k="p4_words_head">Jesu Worte an die Öffentlichkeit</h2>
+    <div class="interview">
+      <div class="img-box has-img ki" data-img="p4_img_interview"><img class="photo" src="bilder/interview.jpg" alt="Jesus im Interview" style="object-position: 50% 36%"><div class="ph">Hier ein generiertes Interview-Bild.
+Jesus wird interviewt und das ist das,
+was er sagt:</div><span class="iv-label" data-k="p4_iv_label">Interview</span></div>
+      <div class="t-body iv-quote" data-k="p4_quote">„Ich bin im Auftrag Gottes hier und möchte euch an wichtige Werte erinnern, welche stark vernachlässigt worden sind!
+Um Macht geht es mir rein gar nicht, nur um euch und euer Wohl.“</div>
+      <div class="alert" data-k="p4_alert">Achtung! Jesus Christus Statement!</div>
+    </div>
+  </div>
+  <div class="foot"><span class="pno">4</span></div>
+</section></div>
+
+</div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const W = 1000, H = 1414, DIAG = Math.hypot(W, H);
+  const STORE_KEY = 'rheinische-post-christologie';
+  const stage = $('#stage'), book = $('#book');
+  const holders = $$('.page-holder', book);
+  const pages = holders.map(h => $('.page', h));
+  const editBtn = $('#editBtn'), zoomBtn = $('#zoomBtn'), saveInfo = $('#saveInfo');
+  const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  const svg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const ICON = {
+    width: svg('<path d="M3 12h18"/><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/>'),
+    page: svg('<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4"/>'),
+    pencil: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+    check: svg('<path d="M20 6L9 17l-5-5"/>'),
+  };
+
+  let current = 0, zoomMode = null, mode = 'page', scale = 0.707, editing = false;
+  let state = { savedAt: 0, texts: {}, images: {}, pending: false, dirty: { texts: {}, images: {} } };
+
+  /* ---------- Kann der Browser deutsch trennen? Sonst kein Blocksatz ---------- */
+  (() => {
+    const d = document.createElement('div');
+    d.lang = 'de';
+    d.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;width:6em;font:16px/20px serif;-webkit-hyphens:auto;hyphens:auto;';
+    d.textContent = 'Versammlungsverbot';
+    document.body.appendChild(d);
+    const ok = d.scrollWidth <= d.clientWidth + 1;
+    d.remove();
+    document.documentElement.classList.toggle('no-hyph', !ok);
+  })();
+
+  /* ---------- Hinweis-Toast ---------- */
+  const toastEl = document.createElement('div');
+  toastEl.className = 'toast runtime';
+  toastEl.setAttribute('role', 'status');
+  document.body.appendChild(toastEl);
+  let toastTimer;
+  function toast(msg, ms = 3500) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), ms);
+  }
+
+  /* ---------- Seitenanzeige ---------- */
+  const dots = pages.map((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot runtime';
+    b.setAttribute('aria-label', 'Seite ' + (i + 1));
+    b.addEventListener('click', () => goTo(i));
+    $('#dots').appendChild(b);
+    return b;
+  });
+
+  function setCurrent(i) {
+    current = i;
+    holders.forEach((h, j) => h.classList.toggle('is-vis', j === i));
+    $('#count').textContent = (i + 1) + ' / ' + pages.length;
+    dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    $('#prevBtn').disabled = i === 0;
+    $('#nextBtn').disabled = i === pages.length - 1;
+  }
+
+  /* ---------- Skalierung: feste Seite passend aufs Display ---------- */
+  let laidOut = false;
+  function layout() {
+    const cs = getComputedStyle(stage);
+    const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (w <= 0 || h <= 0) return;
+    const newMode = zoomMode || (stage.clientWidth > stage.clientHeight * 1.05 ? 'width' : 'page');
+    const newScale = newMode === 'page' ? Math.min(w / W, h / H) : Math.min(w / W, 1.3);
+    if (laidOut && newMode === mode && Math.abs(newScale - scale) < 1e-4) return;
+    laidOut = true;
+    if (flip) { drag = null; endFlip(false); }
+    mode = newMode;
+    scale = newScale;
+    book.style.width = (W * scale) + 'px';
+    book.style.height = (H * scale) + 'px';
+    pages.forEach(p => { p.style.transform = 'scale(' + scale + ')'; });
+    document.body.dataset.zoom = mode;
+    const next = mode === 'page' ? 'Seitenbreite' : 'Ganze Seite';
+    zoomBtn.innerHTML = (mode === 'page' ? ICON.width : ICON.page) + '<span class="lbl">' + next + '</span>';
+    zoomBtn.title = next;
+    zoomBtn.setAttribute('aria-label', next);
+  }
+  zoomBtn.addEventListener('click', () => {
+    zoomMode = document.body.dataset.zoom === 'page' ? 'width' : 'page';
+    layout();
+  });
+
+  /* =========================================================
+     Umblättern: Die Seite wird an einer Ecke angehoben und über
+     den Bund nach links gefaltet (Faltlinie = Mittelsenkrechte
+     zwischen Ecke und Fingerposition).
+     ========================================================= */
+  const underLayer = document.createElement('div');
+  underLayer.className = 'flip-under runtime';
+  underLayer.innerHTML = '<div class="fu-strip"></div>';
+  const topLayer = document.createElement('div');
+  topLayer.className = 'flip-top';
+  topLayer.innerHTML = '<div class="flap"><div class="flap-strip"></div></div>';
+  const clipLayer = document.createElement('div');
+  clipLayer.className = 'flip-clip runtime';
+  clipLayer.appendChild(topLayer);
+  book.prepend(clipLayer);
+  book.prepend(underLayer);
+  const fuStrip = underLayer.firstChild, flapEl = topLayer.firstChild, flapStrip = flapEl.firstChild;
+  fuStrip.style.width = flapStrip.style.width = (2 * DIAG) + 'px';
+
+  const RECT = [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }];
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  let flip = null, queued = null, drag = null, suppressClick = false, interacted = false;
+
+  function halfPlane(pts, M, n, keepFront) {
+    const out = [];
+    const side = p => (p.x - M.x) * n.x + (p.y - M.y) * n.y;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      const sa = side(a), sb = side(b);
+      const ina = keepFront ? sa >= 0 : sa < 0, inb = keepFront ? sb >= 0 : sb < 0;
+      if (ina) out.push(a);
+      if (ina !== inb) { const t = sa / (sa - sb); out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }); }
+    }
+    return out;
+  }
+  const polygon = (pts, f) => pts.length < 3 ? 'polygon(0 0, 0 0, 0 0)'
+    : 'polygon(' + pts.map(p => (p.x * f).toFixed(2) + 'px ' + (p.y * f).toFixed(2) + 'px').join(',') + ')';
+  const setClip = (el, v) => { el.style.clipPath = v; el.style.webkitClipPath = v; };
+
+  // Bahn der Ecke: hebt sich in der Mitte des Umblätterns etwas an
+  const pathY = (x, corner) => {
+    const lift = 0.2 * H * Math.max(0, 1 - (x / W) * (x / W));
+    return corner === 'tr' ? lift : H - lift;
+  };
+  // Die Seite bleibt am Bund (linke Kante) befestigt
+  function constrain(P, corner) {
+    const cy = corner === 'tr' ? 0 : H;
+    let x = P.x, y = corner === 'tr' ? Math.max(0, P.y) : Math.min(H, P.y);
+    let dx = x, dy = y - cy, d = Math.hypot(dx, dy);
+    if (d > W) { x = dx * W / d; y = cy + dy * W / d; }
+    const oy = H - cy;
+    dx = x; dy = y - oy; d = Math.hypot(dx, dy);
+    if (d > DIAG) { x = dx * DIAG / d; y = oy + dy * DIAG / d; }
+    return { x, y };
+  }
+
+  function startFlip(from, to, corner) {
+    const dir = to > from ? 1 : -1;
+    const leaf = dir === 1 ? from : to, under = dir === 1 ? to : from;
+    const st = mode === 'width' ? stage.scrollTop : 0;
+    flip = { from, to, dir, leaf, under, corner, P: null, raf: 0, st };
+    holders.forEach((h, i) => {
+      h.classList.toggle('is-vis', i === leaf || i === under);
+      h.style.zIndex = i === leaf ? 3 : (i === under ? 1 : '');
+    });
+    // Breitenmodus: die neue Seite beginnt oben im sichtbaren Bereich
+    if (st) holders[to].style.transform = 'translateY(' + st + 'px)';
+    const shift = (dir === -1 && st) ? 'translateY(' + st + 'px) ' : '';
+    underLayer.style.transform = topLayer.style.transform = shift + 'scale(' + scale + ')';
+    flapEl.style.display = 'none';
+    book.classList.add('flipping');
+  }
+
+  function renderFold(P) {
+    const f = flip;
+    P = constrain(P, f.corner);
+    f.P = P;
+    const C = { x: W, y: f.corner === 'tr' ? 0 : H };
+    let nx = P.x - C.x, ny = P.y - C.y;
+    const len = Math.hypot(nx, ny);
+    const leafH = holders[f.leaf];
+    if (len < 0.5) {
+      setClip(leafH, '');
+      flapEl.style.display = 'none';
+      fuStrip.style.opacity = '0';
+      return;
+    }
+    nx /= len; ny /= len;
+    const n = { x: nx, y: ny };
+    const M = { x: (P.x + C.x) / 2, y: (P.y + C.y) / 2 };
+    const front = halfPlane(RECT, M, n, true);   // bleibt liegen
+    const lifted = halfPlane(RECT, M, n, false); // wird umgeschlagen
+    setClip(leafH, polygon(front, scale));
+
+    flapEl.style.display = '';
+    setClip(flapEl, polygon(lifted, 1));
+    const md = 2 * (M.x * nx + M.y * ny);
+    flapEl.style.transform = 'matrix(' + (1 - 2 * nx * nx) + ',' + (-2 * nx * ny) + ',' + (-2 * nx * ny) + ',' + (1 - 2 * ny * ny) + ',' + (md * nx) + ',' + (md * ny) + ')';
+    const p = Math.min(1, Math.max(0, (W - P.x) / (2 * W)));
+    flapEl.style.opacity = p > .86 ? String(Math.max(0, (1 - p) / .14)) : '1';
+
+    // Licht und Schatten entlang der Faltkante
+    let dmax = 1;
+    for (const v of lifted) dmax = Math.max(dmax, -((v.x - M.x) * nx + (v.y - M.y) * ny));
+    const ax = -ny, ay = nx;
+    const m = 'matrix(' + ax + ',' + ay + ',' + (-nx) + ',' + (-ny) + ',' + (M.x - ax * DIAG) + ',' + (M.y - ay * DIAG) + ')';
+    flapStrip.style.height = dmax + 'px';
+    flapStrip.style.transform = m;
+    fuStrip.style.height = Math.min(150, Math.max(24, len * 0.28)) + 'px';
+    fuStrip.style.transform = m;
+    fuStrip.style.opacity = Math.pow(Math.sin(Math.PI * p), 0.5).toFixed(3);
+  }
+
+  function endFlip(done) {
+    const f = flip;
+    if (!f) return;
+    cancelAnimationFrame(f.raf);
+    flip = null;
+    holders.forEach(h => { h.style.zIndex = ''; h.style.transform = ''; setClip(h, ''); });
+    underLayer.style.transform = topLayer.style.transform = '';
+    flapEl.style.display = 'none';
+    book.classList.remove('flipping');
+    if (done && f.st) stage.scrollTop = 0;
+    setCurrent(done ? f.to : f.from);
+    if (queued !== null) {
+      const q = queued;
+      queued = null;
+      if (q !== current) goTo(q);
+    }
+  }
+
+  function animateTo(xEnd, ms, easing, done) {
+    const f = flip;
+    const x0 = f.P ? f.P.x : (f.dir === 1 ? W : -W);
+    const off = f.P ? f.P.y - pathY(f.P.x, f.corner) : 0;
+    const t0 = performance.now();
+    const frame = now => {
+      if (flip !== f) return;
+      const t = Math.min(1, (now - t0) / ms), e = easing(t);
+      const x = x0 + (xEnd - x0) * e;
+      renderFold({ x, y: pathY(x, f.corner) + off * (1 - e) });
+      if (t < 1) f.raf = requestAnimationFrame(frame);
+      else done();
+    };
+    f.raf = requestAnimationFrame(frame);
+  }
+
+  // Ecke wählen: im Breitenmodus die, die gerade zu sehen ist
+  function pickCorner(dir) {
+    if (mode !== 'width') return 'br';
+    const viewH = stage.clientHeight;
+    const center = (dir === 1 || !stage.scrollTop)
+      ? (stage.scrollTop - book.offsetTop + viewH / 2) / scale
+      : (viewH / 2 - book.offsetTop) / scale;
+    return center < H / 2 ? 'tr' : 'br';
+  }
+
+  function goTo(i) {
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    if (flip) {
+      if (flip.peek) endFlip(false);
+      else { queued = i; return; }
+    }
+    if (i === current) return;
+    interacted = true;
+    if (document.hidden || reduceMotion.matches) {
+      setCurrent(i);
+      if (mode === 'width') stage.scrollTop = 0;
+      return;
+    }
+    const dir = i > current ? 1 : -1;
+    startFlip(current, i, pickCorner(dir));
+    const fx = flip.dir === 1 ? W : -W;
+    renderFold({ x: fx, y: pathY(fx, flip.corner) });
+    animateTo(-fx, 900, easeInOut, () => endFlip(true));
+  }
+  const step = d => goTo((flip && !flip.peek ? (queued !== null ? queued : flip.to) : current) + d);
+
+  // kleiner Hinweis beim Start: die Ecke hebt sich kurz an
+  function peek() {
+    if (interacted || current !== 0 || flip || drag || editing || document.hidden || reduceMotion.matches || pages.length < 2) return;
+    startFlip(0, 1, 'br');
+    const f = flip;
+    f.peek = true;
+    renderFold({ x: W, y: H });
+    animateTo(W - 150, 560, easeOut, () => {
+      if (flip !== f) return;
+      animateTo(W, 520, easeInOut, () => endFlip(false));
+    });
+  }
+
+  /* ---------- Wischen / Ziehen ---------- */
+  stage.addEventListener('pointerdown', e => {
+    if (editing || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (!e.target.closest('.page-holder')) return;
+    if (flip) {
+      if (flip.peek) endFlip(false);
+      else return;
+    }
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, lt: e.timeStamp, vx: 0, started: false };
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.started) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (Math.abs(dy) > Math.abs(dx) || flip) { drag = null; return; }
+      const to = current + (dx < 0 ? 1 : -1);
+      if (to < 0 || to >= pages.length) { drag = null; return; }
+      interacted = true;
+      const r = book.getBoundingClientRect();
+      let gy = (drag.y0 - r.top) / scale;
+      if (dx > 0 && mode === 'width' && stage.scrollTop) gy -= stage.scrollTop / scale;
+      startFlip(current, to, gy < H / 2 ? 'tr' : 'br');
+      drag.started = true;
+      drag.sx = flip.dir === 1 ? W : -W;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) { /* synthetische Events */ }
+    }
+    const dt = e.timeStamp - drag.lt;
+    if (dt > 0) drag.vx = drag.vx * 0.6 + 0.4 * ((e.clientX - drag.lx) / dt);
+    drag.lx = e.clientX; drag.lt = e.timeStamp;
+    if (!flip) return;
+    const x = drag.sx + (dx / scale) * 1.3;
+    renderFold({ x, y: pathY(x, flip.corner) + (dy / scale) * 0.5 });
+  });
+  function release(e, cancelled) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    if (!d.started) {
+      if (!cancelled) tapZone(e);
+      return;
+    }
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 400);
+    const f = flip;
+    if (!f || !f.P) { if (f) endFlip(false); return; }
+    const x = f.P.x;
+    const complete = !cancelled && (f.dir === 1 ? (x < W * 0.3 || d.vx < -0.35) : (x > -W * 0.3 || d.vx > 0.35));
+    const xEnd = f.dir === 1 ? (complete ? -W : W) : (complete ? W : -W);
+    animateTo(xEnd, 200 + 520 * Math.abs(xEnd - x) / (2 * W), easeOut, () => endFlip(complete));
+  }
+  stage.addEventListener('pointerup', e => release(e, false));
+  stage.addEventListener('pointercancel', e => release(e, true));
+
+  // Antippen am Seitenrand blättert ebenfalls
+  function tapZone(e) {
+    if (e.target.closest('[data-goto], button, a')) return;
+    const r = book.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    if (x > 0.84) step(1);
+    else if (x < 0.16) step(-1);
+  }
+  document.addEventListener('click', e => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+  document.addEventListener('dragstart', e => { if (!editing) e.preventDefault(); });
+
+  // Anrisse auf Seite 1 führen zur jeweiligen Seite
+  document.addEventListener('click', e => {
+    if (editing) return;
+    const t = e.target.closest('[data-goto]');
+    if (t) goTo(Number(t.dataset.goto));
+  });
+
+  $('#prevBtn').addEventListener('click', () => step(-1));
+  $('#nextBtn').addEventListener('click', () => step(1));
+  document.addEventListener('keydown', e => {
+    const a = document.activeElement;
+    if (a && a.isContentEditable) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); step(-1); }
+  });
+
+  /* ---------- Zu viel Text? Schrift der Seite leicht verkleinern ---------- */
+  function overflows(page) {
+    const box = $('.content', page);
+    const limit = box.clientHeight - parseFloat(getComputedStyle(box).paddingBottom);
+    let bottom = 0;
+    for (const c of box.children) bottom = Math.max(bottom, c.offsetTop + c.offsetHeight);
+    return bottom > limit + 1;
+  }
+  function fitPage(page) {
+    if (!page) return;
+    const setK = v => page.style.setProperty('--k', String(v));
+    let k = 1;
+    setK(1);
+    if (overflows(page)) {
+      while (overflows(page) && k > 0.73) { k = Math.round((k - 0.03) * 1000) / 1000; setK(k); }
+    } else if (page.hasAttribute('data-fill')) {
+      // reine Textseite: Schrift wachsen lassen, bis die Seite gefüllt ist
+      while (k < 1.14) {
+        const nk = Math.round((k + 0.01) * 1000) / 1000;
+        setK(nk);
+        if (overflows(page)) { setK(k); break; }
+        k = nk;
+      }
+    }
+    page.classList.toggle('overflowing', overflows(page));
+  }
+  const fitAll = () => pages.forEach(fitPage);
+
+  /* ---------- Kopfzeilen aus Zeitungsname und Datum ---------- */
+  function syncFooters() {
+    const name = (($('[data-k="p1_masthead"]') || {}).textContent || '').trim();
+    const date = (($('[data-k="p1_date"]') || {}).textContent || '').replace(/,?\s*Nr\.?\s*\d+\s*$/i, '').trim();
+    $$('.f-l').forEach(e => { e.textContent = name; });
+    $$('.f-r').forEach(e => { e.textContent = date; });
+    $('#brandName').textContent = name || 'Zeitung';
+  }
+
+  /* ---------- Vorschaubilder der Anrisse (Kopie des Bildes von der Innenseite) ---------- */
+  function syncMirrors() {
+    $$('[data-mirror]').forEach(t => {
+      const box = $('[data-img="' + t.dataset.mirror + '"]');
+      const src = box && $('img.photo', box);
+      let im = $('img', t);
+      if (!src) { if (im) im.remove(); return; }
+      if (!im) { im = document.createElement('img'); im.className = 'runtime'; im.alt = ''; t.appendChild(im); }
+      if (im.getAttribute('src') !== src.getAttribute('src')) im.src = src.getAttribute('src');
+      im.style.objectPosition = box.classList.contains('ki') ? (t.dataset.pos || '') : '';
+    });
+  }
+
+  /* ---------- Speicher (IndexedDB, Fallback localStorage) ---------- */
+  const db = (() => {
+    let opening;
+    const open = () => opening || (opening = new Promise((res, rej) => {
+      const r = indexedDB.open('rheinische-post-zeitung', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    }));
+    const run = async (txMode, fn) => {
+      const d = await open();
+      return new Promise((res, rej) => {
+        const t = d.transaction('kv', txMode);
+        const req = fn(t.objectStore('kv'));
+        t.oncomplete = () => res(req.result);
+        t.onerror = t.onabort = () => rej(t.error);
+      });
+    };
+    return {
+      get: k => run('readonly', s => s.get(k)),
+      set: (k, v) => run('readwrite', s => s.put(v, k)),
+      del: k => run('readwrite', s => s.delete(k)),
+    };
+  })();
+
+  /* Stand-Objekt: { savedAt, texts, images, pending, dirty: { texts: {k:1}, images: {k:1} } }
+     pending = Änderungen, die noch nicht online gespeichert sind; dirty = welche Felder man selbst geändert hat */
+  const norm = s => ({
+    savedAt: Number(s && s.savedAt) || 0,
+    texts: (s && s.texts) || {},
+    images: (s && s.images) || {},
+    pending: !!(s && s.pending),
+    dirty: { texts: (s && s.dirty && s.dirty.texts) || {}, images: (s && s.dirty && s.dirty.images) || {} },
+  });
+  // eigene, noch nicht veröffentlichte Änderungen auf einen neueren Stand legen
+  function mergeDirty(base, mine) {
+    const s = norm(base);
+    s.texts = Object.assign({}, s.texts);
+    s.images = Object.assign({}, s.images);
+    s.pending = true;
+    s.dirty = mine.dirty;
+    for (const k in mine.dirty.texts) if (k in mine.texts) s.texts[k] = mine.texts[k];
+    for (const k in mine.dirty.images) if (k in mine.images) s.images[k] = mine.images[k];
+    s.savedAt = Math.max(s.savedAt, mine.savedAt);
+    return s;
+  }
+  function applyState(s) {
+    for (const [k, v] of Object.entries(s.texts)) {
+      const el = $('[data-k="' + k + '"]');
+      if (el && el.textContent !== v) el.textContent = v;
+    }
+    for (const [k, v] of Object.entries(s.images)) {
+      const box = $('[data-img="' + k + '"]');
+      if (box) setImage(box, v);
+    }
+  }
+
+  const ONLINE = /^https?:$/.test(location.protocol);
+  // gemeinsamer Stand aller Leser (liegt als inhalt.json neben der Zeitung im Repo)
+  async function fetchShared() {
+    if (!ONLINE) return null;
+    try {
+      const ctl = window.AbortController ? new AbortController() : null;
+      const t = setTimeout(() => ctl && ctl.abort(), 6000);
+      const r = await fetch('inhalt.json?t=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
+      clearTimeout(t);
+      if (!r.ok) return null;
+      const d = await r.json();
+      return d && typeof d === 'object' ? norm(d) : null;
+    } catch (e) { return null; }
+  }
+
+  async function loadState() {
+    const fileStamp = Number(($('meta[name="rp-saved"]') || {}).content) || 0;
+    const sharedP = fetchShared();
+    let stored = null;
+    try { stored = await db.get(STORE_KEY); } catch (e) { /* ignore */ }
+    if (!stored) { try { stored = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { /* ignore */ } }
+    const shared = await sharedP;
+    let base = norm({ savedAt: fileStamp });
+    if (shared && shared.savedAt > fileStamp) base = shared;
+    const local = stored ? norm(stored) : null;
+    if (local && local.pending && local.savedAt > fileStamp) state = mergeDirty(base, local);
+    else if (local && local.savedAt > base.savedAt) state = local;
+    else state = base;
+    applyState(state);
+  }
+
+  let saveTimer = null;
+  function setSaveInfo(text, warn) {
+    saveInfo.textContent = text;
+    saveInfo.classList.toggle('warn', !!warn);
+  }
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    setSaveInfo('Speichert …');
+    saveTimer = setTimeout(saveNow, 450);
+  }
+  async function saveNow() {
+    clearTimeout(saveTimer); saveTimer = null;
+    state.savedAt = Date.now();
+    try {
+      await db.set(STORE_KEY, state);
+      setSaveInfo(ONLINE && state.pending ? 'Entwurf gesichert' : '✓ Gespeichert');
+    } catch (e) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        setSaveInfo('✓ Gespeichert');
+      } catch (e2) {
+        setSaveInfo('Nicht gespeichert', true);
+        toast('Speichern hat nicht geklappt – evtl. ist der Speicher voll. Tipp: „Datei sichern“.', 6000);
+      }
+    }
+  }
+
+  /* ---------- Bearbeitungsmodus ---------- */
+  const plainOnly = (() => {
+    try { const d = document.createElement('div'); d.contentEditable = 'plaintext-only'; return d.contentEditable === 'plaintext-only'; }
+    catch (e) { return false; }
+  })();
+
+  function renderEditBtn() {
+    editBtn.innerHTML = editing ? ICON.check + 'Speichern' : ICON.pencil + 'Bearbeiten';
+    editBtn.classList.toggle('blue', editing);
+    editBtn.classList.toggle('dark', !editing);
+  }
+  function setEditing(on) {
+    if (flip) { drag = null; endFlip(!flip.peek); }
+    editing = on;
+    interacted = true;
+    document.body.classList.toggle('editing', on);
+    $$('[data-k]').forEach(el => {
+      if (on) { el.setAttribute('contenteditable', plainOnly ? 'plaintext-only' : 'true'); el.spellcheck = true; }
+      else el.removeAttribute('contenteditable');
+    });
+    renderEditBtn();
+    if (on) {
+      setSaveInfo('');
+      toast('Text antippen zum Ändern · Bildkasten antippen für ein Bild · Umblättern mit den Pfeilen oben · Mit „Speichern“ sehen alle anderen deine Änderungen.', 6000);
+    } else {
+      const a = document.activeElement;
+      if (a && a.blur) a.blur();
+      if (saveTimer) saveNow();
+      fitAll();
+    }
+  }
+  /* ---------- Passwort & Online-Speichern (GitHub) ---------- */
+  const KEY = (() => { try { return JSON.parse($('#rp-key').textContent); } catch (e) { return null; } })();
+  let token = null, unlocked = false, publishing = false;
+  const b64ToBytes = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
+  function bytesToB64(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+
+  // Das Passwort entschlüsselt den (verschlüsselt eingebetteten) GitHub-Schlüssel.
+  async function unlock(pw) {
+    if (!KEY) throw new Error('nokey');
+    if (!window.crypto || !crypto.subtle) throw new Error('nocrypto');
+    const enc = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64ToBytes(KEY.salt), iterations: KEY.iter, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(KEY.iv) }, key, b64ToBytes(KEY.ct));
+    token = (JSON.parse(new TextDecoder().decode(plain)).token || '').trim();
+    unlocked = true;
+  }
+
+  const ghHeaders = () => ({ Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+  const ghUrl = () => 'https://api.github.com/repos/' + KEY.repo + '/contents/' + KEY.path;
+  // aktuellster Stand direkt aus dem Repo (ohne Verzögerung durch GitHub Pages)
+  async function fetchRemote() {
+    const r = await fetch(ghUrl() + '?ref=' + encodeURIComponent(KEY.branch) + '&t=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' });
+    if (r.status === 404) return { sha: null, data: null };
+    if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
+    const meta = await r.json();
+    let text;
+    if (meta.content && meta.encoding === 'base64') text = new TextDecoder().decode(b64ToBytes(meta.content));
+    else {
+      const raw = await fetch(ghUrl() + '?ref=' + encodeURIComponent(KEY.branch) + '&r=' + Date.now(),
+        { headers: Object.assign(ghHeaders(), { Accept: 'application/vnd.github.raw+json' }), cache: 'no-store' });
+      if (!raw.ok) throw Object.assign(new Error('HTTP ' + raw.status), { status: raw.status });
+      text = await raw.text();
+    }
+    let data = null;
+    try { data = norm(JSON.parse(text)); } catch (e) { /* kaputte Datei: wird überschrieben */ }
+    return { sha: meta.sha, data };
+  }
+
+  // neuere Änderungen anderer übernehmen, bevor man selbst bearbeitet
+  async function syncFromRemote() {
+    if (!token || !ONLINE) return;
+    try {
+      const { data } = await fetchRemote();
+      if (!data || data.savedAt <= state.savedAt) return;
+      state = state.pending ? mergeDirty(data, state) : data;
+      applyState(state);
+      syncFooters(); syncMirrors(); fitAll();
+      saveNow();
+    } catch (e) { /* offline: dann eben mit dem bekannten Stand */ }
+  }
+
+  async function publish() {
+    if (!state.pending || publishing) return;
+    if (!token) {
+      setSaveInfo('Nur auf diesem Gerät', true);
+      toast('Auf diesem Gerät gespeichert. Online-Speichern ist noch nicht eingerichtet (GitHub-Schlüssel fehlt).', 6000);
+      return;
+    }
+    publishing = true;
+    setSaveInfo('Speichert online …');
+    try {
+      for (let attempt = 0; ; attempt++) {
+        const { sha, data } = await fetchRemote();
+        const merged = data ? mergeDirty(data, state) : norm(state);
+        merged.savedAt = Date.now();
+        const body = {
+          message: 'Zeitung bearbeitet (' + new Date().toLocaleString('de-DE') + ')',
+          content: bytesToB64(new TextEncoder().encode(JSON.stringify({ savedAt: merged.savedAt, texts: merged.texts, images: merged.images }))),
+          branch: KEY.branch,
+        };
+        if (sha) body.sha = sha;
+        const r = await fetch(ghUrl(), { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) });
+        if (r.ok) {
+          merged.pending = false;
+          merged.dirty = { texts: {}, images: {} };
+          state = merged;
+          applyState(state);
+          syncFooters(); syncMirrors(); fitAll();
+          await saveNow();
+          setSaveInfo('✓ Online gespeichert');
+          toast('Gespeichert! In etwa einer Minute sehen alle anderen die neue Version.', 5000);
+          return;
+        }
+        if ((r.status === 409 || r.status === 422) && attempt < 2) continue; // jemand war schneller: neu zusammenführen
+        throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
+      }
+    } catch (e) {
+      setSaveInfo('Nicht online gespeichert', true);
+      const msg = e.status === 401 ? 'Der GitHub-Schlüssel ist abgelaufen oder ungültig.'
+        : e.status === 403 || e.status === 404 ? 'Der GitHub-Schlüssel darf nicht in dieses Repo schreiben.'
+        : 'Keine Verbindung zu GitHub.';
+      toast(msg + ' Deine Änderungen bleiben auf diesem Gerät gespeichert – später nochmal „Bearbeiten“ → „Speichern“.', 8000);
+    } finally {
+      publishing = false;
+    }
+  }
+
+  const pwModal = $('#pwModal'), pwInput = $('#pwInput'), pwErr = $('#pwErr'), pwOk = $('#pwOk');
+  function openPw() {
+    pwErr.textContent = '';
+    pwInput.value = '';
+    pwModal.classList.add('open');
+    setTimeout(() => pwInput.focus(), 30);
+  }
+  const closePw = () => pwModal.classList.remove('open');
+  $('#pwCancel').addEventListener('click', closePw);
+  pwModal.addEventListener('click', e => { if (e.target === pwModal) closePw(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pwModal.classList.contains('open')) closePw(); });
+  $('#pwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (pwOk.disabled) return;
+    pwOk.disabled = true;
+    pwErr.textContent = 'Prüfe …';
+    try {
+      await unlock(pwInput.value);
+      closePw();
+      await syncFromRemote();
+      setEditing(true);
+    } catch (err) {
+      pwErr.textContent = err.message === 'nokey' ? 'Bearbeiten ist für diese Zeitung nicht eingerichtet.'
+        : err.message === 'nocrypto' ? 'Dieser Browser kann das Passwort nicht prüfen.'
+        : 'Falsches Passwort.';
+      pwInput.select();
+    } finally {
+      pwOk.disabled = false;
+    }
+  });
+
+  editBtn.addEventListener('click', async () => {
+    if (editing) { setEditing(false); await publish(); }
+    else if (unlocked) { await syncFromRemote(); setEditing(true); }
+    else openPw();
+  });
+
+  const readText = el => el.innerText.replace(/ /g, ' ').replace(/\n$/, '');
+
+  document.addEventListener('input', e => {
+    const el = e.target.closest && e.target.closest('[data-k]');
+    if (!el || !editing) return;
+    state.texts[el.dataset.k] = readText(el);
+    state.dirty.texts[el.dataset.k] = 1;
+    state.pending = true;
+    scheduleSave();
+    if (el.dataset.k === 'p1_masthead' || el.dataset.k === 'p1_date') syncFooters();
+    fitPage(el.closest('.page'));
+  });
+  document.addEventListener('paste', e => {
+    const el = e.target.closest && e.target.closest('[data-k]');
+    if (!el || !editing) return;
+    e.preventDefault();
+    const t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t);
+  });
+  document.addEventListener('drop', e => {
+    if (editing && e.target.closest && e.target.closest('[data-k]')) e.preventDefault();
+  });
+
+  /* ---------- Bilder ---------- */
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = 'image/*';
+  fileInput.className = 'file-input runtime';
+  document.body.appendChild(fileInput);
+  let targetBox = null;
+
+  function addRemoveBtn(box) {
+    if ($('.img-remove', box)) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'img-remove runtime';
+    b.setAttribute('aria-label', 'Bild entfernen');
+    b.textContent = '✕';
+    box.appendChild(b);
+  }
+  function setImage(box, url) {
+    box.classList.remove('ki');
+    let img = $('img.photo', box);
+    if (!url) {
+      if (img) img.remove();
+      box.classList.remove('has-img');
+      const rm = $('.img-remove', box);
+      if (rm) rm.remove();
+      syncMirrors();
+      return;
+    }
+    if (!img) {
+      img = document.createElement('img');
+      img.className = 'photo';
+      img.alt = ($('.ph', box) || {}).textContent || '';
+      box.prepend(img);
+    }
+    if (img.getAttribute('src') !== url) { img.src = url; img.style.objectPosition = ''; }
+    box.classList.add('has-img');
+    addRemoveBtn(box);
+    syncMirrors();
+  }
+
+  function downscale(file, max = 1800, quality = 0.86) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        const f = Math.min(1, max / Math.max(w, h));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w * f));
+        c.height = Math.max(1, Math.round(h * f));
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
+      img.src = url;
+    });
+  }
+
+  document.addEventListener('click', e => {
+    if (!editing) return;
+    const rm = e.target.closest('.img-remove');
+    if (rm) {
+      e.preventDefault(); e.stopPropagation();
+      const box = rm.closest('[data-img]');
+      if (confirm('Bild entfernen?')) {
+        setImage(box, '');
+        state.images[box.dataset.img] = '';
+        state.dirty.images[box.dataset.img] = 1;
+        state.pending = true;
+        scheduleSave();
+      }
+      return;
+    }
+    if (e.target.closest('[data-k]')) return; // Text im Bild bearbeiten statt Bild wählen
+    const box = e.target.closest('[data-img]');
+    if (!box) return;
+    targetBox = box;
+    fileInput.value = '';
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files && fileInput.files[0];
+    const box = targetBox;
+    if (!file || !box) return;
+    try {
+      const url = await downscale(file);
+      setImage(box, url);
+      state.images[box.dataset.img] = url;
+      state.dirty.images[box.dataset.img] = 1;
+      state.pending = true;
+      scheduleSave();
+    } catch (err) {
+      toast('Dieses Bild konnte nicht geladen werden. Bitte ein JPG oder PNG wählen.');
+    }
+  });
+
+  /* ---------- Datei sichern (komplette HTML mit allen Änderungen) ---------- */
+  $('#exportBtn').addEventListener('click', async () => {
+    if (saveTimer) await saveNow();
+    const live = $$('[data-k]');
+    const root = document.documentElement.cloneNode(true);
+    root.classList.remove('no-hyph');
+    if (!root.getAttribute('class')) root.removeAttribute('class');
+    const body = root.querySelector('body');
+    body.removeAttribute('class');
+    body.removeAttribute('data-zoom');
+    root.querySelectorAll('.runtime').forEach(n => n.remove());
+    root.querySelectorAll('#book, .page-holder, .page').forEach(n => n.removeAttribute('style'));
+    root.querySelector('#book').classList.remove('flipping');
+    root.querySelectorAll('.page-holder').forEach((n, i) => n.classList.toggle('is-vis', i === 0));
+    root.querySelectorAll('.page').forEach(n => n.classList.remove('overflowing'));
+    root.querySelectorAll('[data-k]').forEach((n, i) => {
+      n.removeAttribute('contenteditable');
+      n.removeAttribute('spellcheck');
+      n.textContent = readText(live[i]);
+    });
+    root.querySelector('#saveInfo').textContent = '';
+    root.querySelector('meta[name="rp-saved"]').setAttribute('content', String(Date.now()));
+    const html = '<!DOCTYPE html>\n' + root.outerHTML;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Rheinische-Post-20-12-2026.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    toast('Die Zeitung wird als HTML-Datei gespeichert – mit allen Texten und Bildern.');
+  });
+
+  $('#resetBtn').addEventListener('click', async () => {
+    if (!confirm(ONLINE
+      ? 'Deine noch nicht gespeicherten Änderungen auf diesem Gerät verwerfen und den aktuellen Stand der Zeitung laden?'
+      : 'Alle Änderungen auf diesem Gerät verwerfen und den ursprünglichen Stand wiederherstellen?')) return;
+    try { await db.del(STORE_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+    location.reload();
+  });
+
+  /* ---------- Start ---------- */
+  $$('[data-img]').forEach(box => { if ($('img.photo', box)) { box.classList.add('has-img'); addRemoveBtn(box); } });
+  renderEditBtn();
+  setCurrent(0);
+  layout();
+  syncMirrors();
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(stage);
+  else window.addEventListener('resize', layout);
+  window.addEventListener('beforeprint', fitAll);
+
+  loadState().finally(() => {
+    syncFooters();
+    syncMirrors();
+    fitAll();
+    if (document.fonts) {
+      document.fonts.ready.then(() => { fitAll(); setTimeout(peek, 1100); });
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitAll);
+    } else {
+      setTimeout(peek, 1100);
+    }
+  });
+})();
+</script>
+</body>
+</html>
